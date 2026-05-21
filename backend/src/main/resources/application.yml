@@ -1,0 +1,63 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: lora-iot-topology
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      lettuce:
+        pool:
+          max-active: 200
+          max-idle: 50
+          min-idle: 10
+          max-wait: 3000ms
+
+  datasource:
+    url: jdbc:clickhouse://${CLICKHOUSE_HOST:localhost}:${CLICKHOUSE_PORT:8123}/default
+    driver-class-name: com.clickhouse.jdbc.ClickHouseDriver
+    username: ${CLICKHOUSE_USER:default}
+    password: ${CLICKHOUSE_PASSWORD:}
+    druid:
+      initial-size: 5
+      max-active: 20
+      min-idle: 5
+      max-wait: 3000
+      test-while-idle: true
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+
+mqtt:
+  netty:
+    port: ${MQTT_PORT:1883}
+    boss-threads: 2
+    worker-threads: 16
+    so-backlog: 1024
+    so-keepalive: true
+    tcp-no-delay: true
+
+topology:
+  offline-cluster-id: offline-cluster
+  heartbeat-timeout: 60000
+  flush-interval: 30000
+
+weak-network:
+  rssi-threshold: -110
+  consecutive-count: 3
+
+algorithm:
+  service:
+    url: http://localhost:8080/api/algorithm/mock
+    use-mock: true
+
+mqtt:
+  downlink:
+    topic-prefix: downlink/
+
+logging:
+  level:
+    com.lora.iot: DEBUG
+    io.netty: INFO
